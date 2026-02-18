@@ -1,0 +1,18 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradient" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563EB" />
+      <stop offset="1" stop-color="#7C3AED" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="white" />
+  <path d="M256 100C180 100 120 160 120 230C120 280 150 320 200 340C200 370 180 400 150 412C200 412 240 380 256 350C272 380 312 412 362 412C332 400 312 370 312 340C362 320 392 280 392 230C392 160 332 100 256 100Z" fill="url(#gradient)" filter="url(#glow)" />
+  <circle cx="210" cy="200" r="15" fill="white" fill-opacity="0.8" />
+  <circle cx="302" cy="200" r="15" fill="white" fill-opacity="0.8" />
+  <path d="M220 280C220 280 235 300 256 300C277 300 292 280 292 280" stroke="white" stroke-width="8" stroke-linecap="round" />
+  <path d="M180 160L210 180M332 160L302 180M256 120V160" stroke="white" stroke-width="4" stroke-opacity="0.4" />
+</svg>

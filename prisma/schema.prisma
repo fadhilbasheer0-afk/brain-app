@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("student") // "student" or "teacher"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  studentProfile Student?
+}
+
+model Student {
+  id        String @id @default(cuid())
+  userId    String @unique
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  studentId String @unique // e.g., STU-2024-001
+  grade     String
+  status    String @default("Active") // Active, Inactive
+
+  submissions AssignmentSubmission[]
+  doubts      Doubt[]
+}
+
+model Notice {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model LiveClass {
+  id        String   @id @default(cuid())
+  title     String
+  subject   String
+  teacher   String
+  grade     String   @default("10th")
+  status    String   @default("Scheduled") // Scheduled, Live, Ended
+  startTime DateTime
+  url       String?  // Stream URL (e.g., YouTube Live, Zoom)
+}
+
+model Recording {
+  id          String   @id @default(cuid())
+  title       String
+  subject     String
+  grade       String   @default("10th")
+  date        DateTime @default(now())
+  duration    String
+  url         String   // In a real app, this would be a file path or cloud URL
+}
+
+model Document {
+  id        String   @id @default(cuid())
+  title     String
+  grade     String   @default("10th")
+  size      String
+  url       String
+  createdAt DateTime @default(now())
+}
+
+model Test {
+  id          String   @id @default(cuid())
+  title       String
+  subject     String
+  grade       String
+  date        DateTime @default(now())
+  createdAt   DateTime @default(now())
+  submissions AssignmentSubmission[]
+}
+
+model AssignmentSubmission {
+  id          String   @id @default(cuid())
+  studentId   String
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  testId      String
+  test        Test     @relation(fields: [testId], references: [id], onDelete: Cascade)
+  fileUrl     String
+  submittedAt DateTime @default(now())
+  grade       String?  // Grade assigned by teacher
+  feedback    String?  // Feedback from teacher
+}
+
+model Doubt {
+  id          String   @id @default(cuid())
+  studentId   String
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  question    String
+  answer      String?
+  status      String   @default("Open") // Open, Resolved
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Schedule {
+  id          String   @id @default(cuid())
+  title       String
+  subject     String
+  date        DateTime
+  startTime   String   // e.g., "10:00 AM"
+  endTime     String   // e.g., "11:30 AM"
+  type        String   @default("Class") // Class, Test, Event
+}

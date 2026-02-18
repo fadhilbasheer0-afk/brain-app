@@ -1,0 +1,18 @@
+{
+    "name": "Brain App Tuition",
+    "short_name": "Brain App",
+    "description": "Premium Tuition Center Learning Portal",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#2563eb",
+    "icons": [
+        {
+            "src": "/logo.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}
